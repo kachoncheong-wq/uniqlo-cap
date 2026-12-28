@@ -4,24 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
 <title>UNIQLO 香港特價清單（女裝 / 男裝 / 童裝 / 嬰幼兒）</title>
 <style>
   :root {
-    --bg: #f4f6f9; --card: #ffffff; --ink: #111827; --muted: #6b7280;
-    --border: #e5e7eb; --red: #e60012; --hot-bg: #fff5f5;
+    --bg: #f4f6f9; --card: #ffffff; --surface: #f9fafb; --toolbar-bg: rgba(255, 255, 255, 0.97);
+    --ink: #111827; --ink-2: #374151; --muted: #6b7280;
+    --border: #e5e7eb; --border-strong: #d1d5db; --red: #e60012; --red-text: #e60012;
+    --hot-bg: #fff5f5; --hot-border: #fecaca; --btn-bg: #111827; --btn-ink: #ffffff;
+    --pill-bg: #ffffff; --pill-ink: #374151; --chip-bg: #f3f4f6;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  }
+  html.dark {
+    --bg: #0f172a; --card: #1e293b; --surface: #0f172a; --toolbar-bg: rgba(15, 23, 42, 0.96);
+    --ink: #f1f5f9; --ink-2: #cbd5e1; --muted: #94a3b8;
+    --border: #334155; --border-strong: #475569; --red: #ef4444; --red-text: #f87171;
+    --hot-bg: #2a1820; --hot-border: #5c2834; --btn-bg: #3b82f6; --btn-ink: #ffffff;
+    --pill-bg: #1e293b; --pill-ink: #cbd5e1; --chip-bg: #334155;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
   }
   * { box-sizing: border-box; }
   body {
     margin: 0; padding: 0 0 40px; background: var(--bg); color: var(--ink);
     font-family: "Microsoft JhengHei", "PingFang HK", -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 14px; line-height: 1.5;
+    font-size: 14px; line-height: 1.5; transition: background-color .18s, color .18s;
   }
   .toolbar-wrap {
     position: sticky; top: 0; z-index: 100;
-    background: rgba(255, 255, 255, 0.97);
+    background: var(--toolbar-bg);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    box-shadow: var(--shadow);
   }
   .toolbar {
     max-width: 1280px; margin: 0 auto; padding: 8px 16px 10px;
@@ -32,32 +45,38 @@
   }
   .dept-tabs { display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; }
   .dept-tab {
-    padding: 5px 11px; border-radius: 8px; border: 1px solid #d1d5db;
-    background: #f9fafb; color: #374151; font-size: 13px; font-weight: 600;
+    padding: 5px 11px; border-radius: 8px; border: 1px solid var(--border-strong);
+    background: var(--surface); color: var(--ink-2); font-size: 13px; font-weight: 600;
     cursor: pointer; transition: all .15s; display: inline-flex; align-items: center;
     justify-content: center; gap: 4px; white-space: nowrap;
   }
-  .dept-tab:hover { border-color: #9ca3af; background: #fff; }
-  .dept-tab.active { background: #111827; border-color: #111827; color: #fff; }
+  .dept-tab:hover { border-color: var(--muted); background: var(--card); }
+  .dept-tab.active { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-ink); }
   .tab-cnt {
     font-size: 11px; padding: 1px 6px; border-radius: 999px;
-    background: rgba(0,0,0,0.08);
+    background: rgba(128,128,128,0.16);
   }
   .dept-tab.active .tab-cnt { background: rgba(255,255,255,0.22); color: #fff; }
 
   .head-controls {
     display: flex; align-items: center; gap: 6px; flex-shrink: 0;
   }
+  .theme-btn {
+    padding: 5px 9px; border-radius: 8px; border: 1px solid var(--border-strong);
+    background: var(--card); color: var(--ink); font-size: 12.5px; font-weight: 600;
+    cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 3px;
+  }
+  .theme-btn:hover { background: var(--chip-bg); }
   .toggle-filter-btn {
-    padding: 5px 11px; border-radius: 8px; border: 1px solid #d1d5db;
-    background: #fff; color: #111827; font-size: 12.5px; font-weight: 600;
+    padding: 5px 11px; border-radius: 8px; border: 1px solid var(--border-strong);
+    background: var(--card); color: var(--ink); font-size: 12.5px; font-weight: 600;
     cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
   }
-  .toggle-filter-btn:hover { background: #f3f4f6; }
-  .toggle-filter-btn.has-active { border-color: var(--red); color: var(--red); background: #fff5f5; }
+  .toggle-filter-btn:hover { background: var(--chip-bg); }
+  .toggle-filter-btn.has-active { border-color: var(--red); color: var(--red-text); background: var(--hot-bg); }
   .mini-reset-btn {
-    padding: 5px 9px; border-radius: 8px; border: 1px solid #e5e7eb;
-    background: #f9fafb; color: #6b7280; font-size: 12px; cursor: pointer;
+    padding: 5px 9px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted); font-size: 12px; cursor: pointer;
     display: none; white-space: nowrap;
   }
   .mini-reset-btn.visible { display: inline-block; }
@@ -71,13 +90,14 @@
   .search-box { position: relative; flex: 1 1 240px; min-width: 180px; }
   .search-box input {
     width: 100%; padding: 6px 32px 6px 10px;
-    border: 1px solid #d1d5db; border-radius: 8px;
-    font-size: 13px; outline: none; background: #fff;
+    border: 1px solid var(--border-strong); border-radius: 8px;
+    font-size: 13px; outline: none; background: var(--card); color: var(--ink);
   }
-  .search-box input:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(230, 0, 18, 0.12); }
+  .search-box input::placeholder { color: var(--muted); }
+  .search-box input:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(230, 0, 18, 0.14); }
   .search-clear {
     position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
-    border: none; background: #e5e7eb; color: #374151;
+    border: none; background: var(--chip-bg); color: var(--ink-2);
     width: 19px; height: 19px; border-radius: 999px;
     cursor: pointer; font-size: 12px; line-height: 19px; text-align: center;
     display: none; padding: 0;
@@ -88,32 +108,77 @@
   }
   .sort-wrap { display: flex; align-items: center; gap: 5px; flex: 1 1 auto; min-width: 0; }
   .sort-wrap label { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
-  .sort-wrap select {
-    padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 8px;
-    background: #fff; font-size: 12.5px; color: var(--ink); cursor: pointer;
+  .sort-wrap select, .filter-select {
+    padding: 5px 8px; border: 1px solid var(--border-strong); border-radius: 8px;
+    background: var(--card); font-size: 12px; color: var(--ink); cursor: pointer;
     max-width: 100%; min-width: 0;
   }
+  .filter-select.active-sel { border-color: var(--red); color: var(--red-text); font-weight: 600; background: var(--hot-bg); }
   .count-pill {
     background: var(--red); color: #fff; padding: 5px 10px;
     border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
   }
   .filter-pills { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
   .pill-btn {
-    padding: 4px 10px; border: 1px solid #d1d5db; border-radius: 999px;
-    background: #fff; color: #374151; font-size: 12px; font-weight: 500;
+    padding: 4px 10px; border: 1px solid var(--border-strong); border-radius: 999px;
+    background: var(--pill-bg); color: var(--pill-ink); font-size: 12px; font-weight: 500;
     cursor: pointer; transition: all .15s;
   }
-  .pill-btn:hover { border-color: #9ca3af; background: #f9fafb; }
+  .pill-btn:hover { border-color: var(--muted); background: var(--chip-bg); }
   .pill-btn.active { background: var(--red); border-color: var(--red); color: #fff; font-weight: 600; }
-  .pill-btn.type-btn.active { background: #111827; border-color: #111827; color: #fff; }
+  .pill-btn.type-btn.active { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-ink); }
   .pill-btn.size-btn.active { background: #2563eb; border-color: #2563eb; color: #fff; }
   .pill-btn.hidden { display: none; }
-  .pill-sep { width: 1px; height: 16px; background: #e5e7eb; margin: 0 2px; flex-shrink: 0; }
+  .pill-sep { width: 1px; height: 16px; background: var(--border); margin: 0 2px; flex-shrink: 0; }
   .filter-label {
     font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; margin-right: 2px;
   }
   .filter-scroll {
     display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  }
+
+  /* Discount & Multi-Select Price Range Row */
+  .range-controls-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px; position: relative;
+  }
+  .multi-dropdown { position: relative; display: inline-block; }
+  .multi-trigger {
+    padding: 5px 10px; border: 1px solid var(--border-strong); border-radius: 8px;
+    background: var(--card); color: var(--ink); font-size: 12px; font-weight: 500;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+  }
+  .multi-trigger.has-sel {
+    border-color: var(--red); color: var(--red-text); background: var(--hot-bg); font-weight: 600;
+  }
+  .multi-menu {
+    position: absolute; top: calc(100% + 5px); left: 0; z-index: 200;
+    min-width: 230px; background: var(--card); border: 1px solid var(--border-strong);
+    border-radius: 10px; padding: 10px; box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+    display: none;
+  }
+  .multi-menu.open { display: block; }
+  .multi-menu-head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; font-weight: 600; color: var(--muted);
+    padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1px solid var(--border);
+  }
+  .multi-clear-link {
+    border: none; background: none; color: var(--red-text); font-size: 12px;
+    cursor: pointer; padding: 0; font-weight: 600;
+  }
+  .multi-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px;
+  }
+  .chk-item {
+    display: flex; align-items: center; gap: 6px; padding: 5px 7px;
+    border-radius: 6px; border: 1px solid var(--border); background: var(--surface);
+    font-size: 12px; color: var(--ink); cursor: pointer; user-select: none;
+  }
+  .chk-item:hover { border-color: var(--muted); }
+  .chk-item input { margin: 0; accent-color: var(--red); width: 14px; height: 14px; cursor: pointer; }
+  .multi-done-btn {
+    margin-top: 8px; width: 100%; padding: 6px; border: none; border-radius: 7px;
+    background: var(--btn-bg); color: var(--btn-ink); font-size: 12px; font-weight: 600; cursor: pointer;
   }
 
   .wrap { max-width: 1280px; margin: 0 auto; padding: 16px 18px 0; }
@@ -122,14 +187,23 @@
     background: var(--card); border: 1px solid var(--border); border-radius: 12px;
     padding: 16px 20px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.04);
   }
-  .dept-title { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+  .dept-title { font-size: 20px; font-weight: 700; margin-bottom: 4px; color: var(--ink); }
   .sub { color: var(--muted); font-size: 12.5px; }
   .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
   .stat {
-    background: #f9fafb; border: 1px solid var(--border); border-radius: 8px;
-    padding: 6px 12px; font-size: 13px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 12px; font-size: 13px; color: var(--ink);
   }
-  .stat strong { font-size: 15px; color: var(--red); margin-left: 6px; }
+  .stat.stat-btn {
+    cursor: pointer; transition: all .15s; font-family: inherit;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .stat.stat-btn:hover { border-color: var(--red); background: var(--hot-bg); }
+  .stat.stat-btn.active {
+    background: var(--red); border-color: var(--red); color: #fff; font-weight: 600;
+  }
+  .stat.stat-btn.active strong { color: #fff; }
+  .stat strong { font-size: 15px; color: var(--red-text); margin-left: 2px; }
 
   .card-sec {
     background: var(--card); border: 1px solid var(--border); border-radius: 12px;
@@ -137,44 +211,48 @@
     overflow-x: auto;
   }
   .card-sec.hidden { display: none; }
-  h2 { margin: 0 0 12px; font-size: 16px; border-left: 4px solid var(--red); padding-left: 10px; }
+  h2 { margin: 0 0 12px; font-size: 16px; border-left: 4px solid var(--red); padding-left: 10px; color: var(--ink); }
   table { width: 100%; border-collapse: collapse; min-width: 860px; }
   th, td { padding: 10px; border-bottom: 1px solid var(--border); vertical-align: middle; text-align: left; }
-  th { background: #f9fafb; font-weight: 600; color: #374151; white-space: nowrap; }
+  th { background: var(--surface); font-weight: 600; color: var(--ink-2); white-space: nowrap; }
   tr.row-hot { background: var(--hot-bg); }
   tr.filtered-out { display: none !important; }
   td.num { width: 36px; text-align: center; color: var(--muted); font-weight: 600; }
   .thumb {
     width: 76px; height: 76px; object-fit: cover; border-radius: 8px;
-    border: 1px solid var(--border); display: block; background: #f3f4f6;
+    border: 1px solid var(--border); display: block; background: var(--chip-bg);
   }
   .thumb.placeholder {
     display: flex; align-items: center; justify-content: center;
-    background: #f3f4f6; color: var(--muted); font-size: 12px;
+    background: var(--chip-bg); color: var(--muted); font-size: 12px;
   }
-  .title { font-weight: 600; color: #111827; margin-bottom: 3px; }
+  .title { font-weight: 600; color: var(--ink); margin-bottom: 3px; }
   .meta { font-size: 12px; color: var(--muted); }
   .stock-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .size-pill {
     display: inline-block; padding: 2px 8px; border-radius: 999px;
     font-size: 11px; font-weight: 600; background: #eef2ff; color: #3730a3;
   }
+  html.dark .size-pill { background: #1e3a5f; color: #93c5fd; }
   .color-note { margin-top: 5px; }
   .color-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
   .color-pill {
     display: inline-flex; align-items: center; gap: 5px;
     padding: 2px 9px; border-radius: 999px; font-size: 12px;
-    background: #f3f4f6; border: 1px solid #e5e7eb; color: #1f2937; white-space: nowrap;
+    background: var(--chip-bg); border: 1px solid var(--border); color: var(--ink); white-space: nowrap;
   }
   .color-dot { width: 9px; height: 9px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
   .price { white-space: nowrap; font-variant-numeric: tabular-nums; }
   .price.orig { color: var(--muted); text-decoration: line-through; }
-  .price.sale { color: var(--red); font-weight: 700; font-size: 15px; }
-  .discount .pct { color: var(--red); font-weight: 700; font-size: 15px; white-space: nowrap; }
+  .price.sale { color: var(--red-text); font-weight: 700; font-size: 15px; }
+  .discount .pct { color: var(--red-text); font-weight: 700; font-size: 15px; white-space: nowrap; }
   .status { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; }
   .st-ok { background: #dcfce7; color: #166534; }
   .st-low { background: #fef3c7; color: #92400e; }
   .st-out { background: #fee2e2; color: #991b1b; }
+  html.dark .st-ok { background: #14532d; color: #86efac; }
+  html.dark .st-low { background: #713f12; color: #fde047; }
+  html.dark .st-out { background: #7f1d1d; color: #fca5a5; }
   .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
   .badge { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 600; }
   .badge-hot { background: #fee2e2; color: #b91c1c; }
@@ -183,12 +261,18 @@
   .badge-drop { background: #fce7f3; color: #be185d; }
   .badge-restock { background: #e0e7ff; color: #3730a3; }
   .badge-soldout { background: #f3f4f6; color: #4b5563; }
+  html.dark .badge-hot { background: #7f1d1d; color: #fecaca; }
+  html.dark .badge-target { background: #1e3a8a; color: #bfdbfe; }
+  html.dark .badge-new { background: #14532d; color: #bbf7d0; }
+  html.dark .badge-drop { background: #831843; color: #fbcfe8; }
+  html.dark .badge-restock { background: #312e81; color: #c7d2fe; }
+  html.dark .badge-soldout { background: #334155; color: #cbd5e1; }
   .btn {
     display: inline-block; padding: 6px 12px;
-    background: #111827; color: #fff; text-decoration: none;
+    background: var(--btn-bg); color: var(--btn-ink); text-decoration: none;
     border-radius: 7px; font-size: 12px; font-weight: 600; white-space: nowrap;
   }
-  .btn:hover { background: var(--red); }
+  .btn:hover { background: var(--red); color: #fff; }
   .m-buy-btn, .m-price-line { display: none; }
   .empty { text-align: center; color: var(--muted); padding: 24px; }
 
@@ -208,12 +292,16 @@
       width: 100%; justify-content: space-between;
     }
     .toggle-filter-btn { flex: 1; justify-content: center; font-size: 12px; padding: 5px 8px; }
+    .theme-btn { font-size: 12px; padding: 5px 8px; }
     .search-sort-row { flex-direction: column; align-items: stretch; gap: 6px; }
     .search-box { flex: 1 1 auto; min-width: 0; }
     .sort-count-pair { width: 100%; }
     .sort-wrap { flex: 1; }
     .sort-wrap select { width: 100%; font-size: 12px; padding: 5px 6px; }
     .count-pill { font-size: 11.5px; padding: 4px 8px; }
+    .range-controls-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .filter-select, .multi-dropdown, .multi-trigger { width: 100%; justify-content: center; }
+    .multi-menu { right: 0; left: auto; min-width: 240px; }
     .filter-scroll {
       flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
       scrollbar-width: none; padding-bottom: 1px; gap: 5px;
@@ -223,7 +311,6 @@
     .filter-label { font-size: 11.5px; }
     .wrap { padding: 8px 8px 0; }
 
-    /* Ultra-compact single-row 4-stat header card on mobile */
     .dept-header { padding: 10px 12px; margin-bottom: 10px; border-radius: 10px; }
     .dept-title { font-size: 14.5px; margin-bottom: 2px; line-height: 1.3; }
     .sub { font-size: 11px; }
@@ -232,7 +319,7 @@
       gap: 4px; margin-top: 8px;
     }
     .stat {
-      padding: 4px 2px; font-size: 11px; text-align: center; border-radius: 6px;
+      padding: 5px 2px; font-size: 11px; text-align: center; border-radius: 6px;
       display: flex; align-items: center; justify-content: center; gap: 3px; white-space: nowrap;
     }
     .stat strong { font-size: 12.5px; margin-left: 0; }
@@ -242,7 +329,6 @@
     table, thead, tbody, tr, td { display: block; width: 100%; min-width: 0; }
     thead { display: none; }
 
-    /* Compact 2-column mobile product card: left = photo + buy button, right = info + combined 1-line price */
     tr.item-row {
       display: grid;
       grid-template-columns: 82px 1fr;
@@ -251,10 +337,10 @@
       border-radius: 10px;
       padding: 9px;
       margin-bottom: 8px;
-      background: #fff;
+      background: var(--card);
       align-items: start;
     }
-    tr.item-row.row-hot { background: var(--hot-bg); border-color: #fecaca; }
+    tr.item-row.row-hot { background: var(--hot-bg); border-color: var(--hot-border); }
     td { border: none; padding: 0; }
     td.num, td.price, td.discount, td.col-action, td[data-label="結束日期"] { display: none; }
     td.col-img {
@@ -264,7 +350,7 @@
     .thumb { width: 82px; height: 92px; border-radius: 7px; }
     .m-buy-btn {
       display: block; width: 82px; padding: 5px 0; text-align: center;
-      background: #111827; color: #fff; text-decoration: none;
+      background: var(--btn-bg); color: var(--btn-ink); text-decoration: none;
       border-radius: 6px; font-size: 11.5px; font-weight: 600;
     }
     .m-buy-btn:active { background: var(--red); }
@@ -281,23 +367,31 @@
     .color-pill { padding: 1px 7px; font-size: 11px; }
     .color-note { margin-top: 3px; font-size: 11px; }
 
-    /* Combined single-line price row */
     .m-price-line {
       display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px;
       margin-top: 5px; line-height: 1.25;
     }
-    .m-sale { color: var(--red); font-weight: 800; font-size: 15.5px; }
+    .m-sale { color: var(--red-text); font-weight: 800; font-size: 15.5px; }
     .m-orig { color: var(--muted); text-decoration: line-through; font-size: 12px; }
     .m-disc {
-      color: var(--red); font-weight: 700; font-size: 11.5px;
+      color: var(--red-text); font-weight: 700; font-size: 11.5px;
       background: #fee2e2; padding: 1px 6px; border-radius: 5px;
     }
+    html.dark .m-disc { background: #7f1d1d; color: #fecaca; }
     .m-end-tag {
       color: #92400e; background: #fef3c7; font-size: 10.5px; font-weight: 600;
       padding: 1px 5px; border-radius: 5px;
     }
+    html.dark .m-end-tag { background: #713f12; color: #fde68a; }
   }
 </style>
+<script>
+  try {
+    if (localStorage.getItem('uniqlo_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  } catch (e) {}
+</script>
 </head>
 <body>
 <div class="toolbar-wrap">
@@ -309,7 +403,8 @@
       <div class="head-controls">
         <button type="button" id="btnToggleFilter" class="toggle-filter-btn">🎛️ 篩選／排序 ▾</button>
         <button type="button" id="btnMiniReset" class="mini-reset-btn">重置</button>
-        <div id="countBadge" class="count-pill">顯示 0 / 0 件</div>
+        <div id="countBadge" class="count-pill">0 / 0 件</div>
+        <button type="button" id="btnTheme" class="theme-btn" title="切換深色／淺色模式">🌙</button>
       </div>
     </div>
 
@@ -332,15 +427,47 @@
           <div id="drawerCountBadge" class="count-pill">0 / 0 件</div>
         </div>
       </div>
+
+      <div class="range-controls-row">
+        <select id="discountSelect" class="filter-select" aria-label="折扣篩選">
+          <option value="0">🏷️ 折扣：全部</option>
+          <option value="10">🏷️ 減 10%+ (9折或以下)</option>
+          <option value="20">🏷️ 減 20%+ (8折或以下)</option>
+          <option value="30">🏷️ 減 30%+ (7折或以下)</option>
+          <option value="40">🏷️ 減 40%+ (6折或以下)</option>
+          <option value="50">🏷️ 減 50%+ (半價或以下)</option>
+          <option value="60">🏷️ 減 60%+ (4折或以下)</option>
+          <option value="70">🏷️ 減 70%+ (3折或以下)</option>
+          <option value="80">🏷️ 減 80%+ (2折或以下)</option>
+          <option value="90">🏷️ 減 90%+ (1折或以下)</option>
+        </select>
+
+        <div class="multi-dropdown" id="priceDropdown">
+          <button type="button" id="btnPriceMenu" class="multi-trigger">💰 價錢區間：全部 ▾</button>
+          <div class="multi-menu" id="priceMenu">
+            <div class="multi-menu-head">
+              <span>價錢篩選（可多選）</span>
+              <button type="button" id="btnPriceClear" class="multi-clear-link">清除</button>
+            </div>
+            <div class="multi-grid">
+              <label class="chk-item"><input type="checkbox" value="le79"> ≤ $79</label>
+              <label class="chk-item"><input type="checkbox" value="le99"> ≤ $99</label>
+              <label class="chk-item"><input type="checkbox" value="le199"> ≤ $199</label>
+              <label class="chk-item"><input type="checkbox" value="79-99"> $79 - $99</label>
+              <label class="chk-item"><input type="checkbox" value="100-199"> $100 - $199</label>
+              <label class="chk-item"><input type="checkbox" value="199-299"> $199 - $299</label>
+              <label class="chk-item"><input type="checkbox" value="299up"> $299 以上</label>
+            </div>
+            <button type="button" id="btnPriceDone" class="multi-done-btn">套用並關閉</button>
+          </div>
+        </div>
+      </div>
+
       <div class="toolbar-row filter-scroll">
         <span class="filter-label">優惠：</span>
         <button type="button" class="pill-btn active" id="btnAll">全部</button>
         <button type="button" class="pill-btn" data-cat="sale">只看減價</button>
         <button type="button" class="pill-btn" data-cat="limited">只看期間限定</button>
-        <span class="pill-sep"></span>
-        <button type="button" class="pill-btn" data-price="99">HK$99 以下</button>
-        <button type="button" class="pill-btn" data-price="199">HK$199 以下</button>
-        <button type="button" class="pill-btn" id="btnHot40">減四成以上</button>
         <button type="button" class="pill-btn" id="btnPriceChange">新減價 / 再跌價</button>
       </div>
       <div class="toolbar-row filter-scroll" id="typeBar">
@@ -368,10 +495,10 @@
                 <div class="dept-title">👗 UNIQLO 香港女裝（含男女通用）特價清單</div>
                 <div class="sub">最後更新：2026-12-28 09:00:43｜UNIQLO 港澳官網（僅網店有貨）</div>
                 <div class="stats">
-                  <div class="stat"><span class="st-lbl">減價</span><strong>302</strong></div>
-                  <div class="stat"><span class="st-lbl">期間</span><strong>37</strong></div>
-                  <div class="stat"><span class="st-lbl">40%+</span><strong>156</strong></div>
-                  <div class="stat"><span class="st-lbl">≤$79</span><strong>102</strong></div>
+                  <button type="button" class="stat stat-btn" data-stat-action="sale"><span class="st-lbl">減價</span><strong>302</strong></button>
+                  <button type="button" class="stat stat-btn" data-stat-action="limited"><span class="st-lbl">期間</span><strong>37</strong></button>
+                  <button type="button" class="stat stat-btn" data-stat-action="disc40"><span class="st-lbl">40%+</span><strong>156</strong></button>
+                  <button type="button" class="stat stat-btn" data-stat-action="le79"><span class="st-lbl">≤$79</span><strong>102</strong></button>
                 </div>
               </div>
 
@@ -14307,10 +14434,10 @@
                 <div class="dept-title">👔 UNIQLO 香港男裝（含男女通用）特價清單</div>
                 <div class="sub">最後更新：2026-12-28 09:01:17｜UNIQLO 港澳官網（僅網店有貨）</div>
                 <div class="stats">
-                  <div class="stat"><span class="st-lbl">減價</span><strong>232</strong></div>
-                  <div class="stat"><span class="st-lbl">期間</span><strong>41</strong></div>
-                  <div class="stat"><span class="st-lbl">40%+</span><strong>140</strong></div>
-                  <div class="stat"><span class="st-lbl">≤$79</span><strong>70</strong></div>
+                  <button type="button" class="stat stat-btn" data-stat-action="sale"><span class="st-lbl">減價</span><strong>232</strong></button>
+                  <button type="button" class="stat stat-btn" data-stat-action="limited"><span class="st-lbl">期間</span><strong>41</strong></button>
+                  <button type="button" class="stat stat-btn" data-stat-action="disc40"><span class="st-lbl">40%+</span><strong>140</strong></button>
+                  <button type="button" class="stat stat-btn" data-stat-action="le79"><span class="st-lbl">≤$79</span><strong>70</strong></button>
                 </div>
               </div>
 
@@ -25540,10 +25667,10 @@
                 <div class="dept-title">🧒 UNIQLO 香港童裝（KIDS・全尺碼）特價清單</div>
                 <div class="sub">最後更新：2026-12-28 09:01:45｜UNIQLO 港澳官網（僅網店有貨）</div>
                 <div class="stats">
-                  <div class="stat"><span class="st-lbl">減價</span><strong>39</strong></div>
-                  <div class="stat"><span class="st-lbl">期間</span><strong>11</strong></div>
-                  <div class="stat"><span class="st-lbl">40%+</span><strong>8</strong></div>
-                  <div class="stat"><span class="st-lbl">≤$79</span><strong>30</strong></div>
+                  <button type="button" class="stat stat-btn" data-stat-action="sale"><span class="st-lbl">減價</span><strong>39</strong></button>
+                  <button type="button" class="stat stat-btn" data-stat-action="limited"><span class="st-lbl">期間</span><strong>11</strong></button>
+                  <button type="button" class="stat stat-btn" data-stat-action="disc40"><span class="st-lbl">40%+</span><strong>8</strong></button>
+                  <button type="button" class="stat stat-btn" data-stat-action="le79"><span class="st-lbl">≤$79</span><strong>30</strong></button>
                 </div>
               </div>
 
@@ -27630,10 +27757,10 @@
                 <div class="dept-title">👶 UNIQLO 香港嬰幼兒（BABY・全尺碼）特價清單</div>
                 <div class="sub">最後更新：2026-12-28 09:02:10｜UNIQLO 港澳官網（僅網店有貨）</div>
                 <div class="stats">
-                  <div class="stat"><span class="st-lbl">減價</span><strong>24</strong></div>
-                  <div class="stat"><span class="st-lbl">期間</span><strong>1</strong></div>
-                  <div class="stat"><span class="st-lbl">40%+</span><strong>3</strong></div>
-                  <div class="stat"><span class="st-lbl">≤$79</span><strong>11</strong></div>
+                  <button type="button" class="stat stat-btn" data-stat-action="sale"><span class="st-lbl">減價</span><strong>24</strong></button>
+                  <button type="button" class="stat stat-btn" data-stat-action="limited"><span class="st-lbl">期間</span><strong>1</strong></button>
+                  <button type="button" class="stat stat-btn" data-stat-action="disc40"><span class="st-lbl">40%+</span><strong>3</strong></button>
+                  <button type="button" class="stat stat-btn" data-stat-action="le79"><span class="st-lbl">≤$79</span><strong>11</strong></button>
                 </div>
               </div>
 
@@ -28700,26 +28827,66 @@
   const searchInput = document.getElementById('searchInput');
   const searchClear = document.getElementById('searchClear');
   const sortSelect = document.getElementById('sortSelect');
+  const discountSelect = document.getElementById('discountSelect');
+  const btnPriceMenu = document.getElementById('btnPriceMenu');
+  const priceMenu = document.getElementById('priceMenu');
+  const priceDropdown = document.getElementById('priceDropdown');
+  const btnPriceClear = document.getElementById('btnPriceClear');
+  const btnPriceDone = document.getElementById('btnPriceDone');
+  const priceCheckboxes = Array.from(priceMenu.querySelectorAll('input[type="checkbox"]'));
+  const btnTheme = document.getElementById('btnTheme');
   const countBadge = document.getElementById('countBadge');
   const drawerCountBadge = document.getElementById('drawerCountBadge');
   const btnToggleFilter = document.getElementById('btnToggleFilter');
   const btnMiniReset = document.getElementById('btnMiniReset');
   const filterDrawer = document.getElementById('filterDrawer');
   const btnAll = document.getElementById('btnAll');
-  const btnHot40 = document.getElementById('btnHot40');
   const btnPriceChange = document.getElementById('btnPriceChange');
   const catButtons = Array.from(document.querySelectorAll('.pill-btn[data-cat]'));
-  const priceButtons = Array.from(document.querySelectorAll('.pill-btn[data-price]'));
   const typeButtons = Array.from(document.querySelectorAll('.pill-btn.type-btn'));
+  const statButtons = Array.from(document.querySelectorAll('.stat-btn'));
   const sizeButtonsWrap = document.getElementById('sizeButtonsWrap');
 
-  // Default: collapsed on mobile so filters don't block the screen; expanded on desktop
   let drawerOpen = window.innerWidth > 768;
 
   const TYPE_LABELS = {
     outer: '外套', long_top: '長袖', short_top: '短袖',
     long_pants: '長褲', short_skirt: '短褲/裙', set: '套裝', acc: '配件'
   };
+
+  const PRICE_BUCKET_LABELS = {
+    'le79': '≤$79',
+    'le99': '≤$99',
+    'le199': '≤$199',
+    '79-99': '$79-$99',
+    '100-199': '$100-$199',
+    '199-299': '$199-$299',
+    '299up': '$299+'
+  };
+
+  function matchPriceBucket(sale, bucket) {
+    if (isNaN(sale)) return false;
+    if (bucket === 'le79') return sale <= 79;
+    if (bucket === 'le99') return sale <= 99;
+    if (bucket === 'le199') return sale <= 199;
+    if (bucket === '79-99') return sale >= 79 && sale <= 99;
+    if (bucket === '100-199') return sale >= 100 && sale <= 199;
+    if (bucket === '199-299') return sale >= 199 && sale <= 299;
+    if (bucket === '299up') return sale >= 299;
+    return true;
+  }
+
+  function updateThemeButton() {
+    const isDark = document.documentElement.classList.contains('dark');
+    btnTheme.textContent = isDark ? '☀️' : '🌙';
+    btnTheme.title = isDark ? '切換至淺色模式' : '切換至深色模式';
+  }
+  btnTheme.addEventListener('click', () => {
+    const nowDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('uniqlo_theme', nowDark ? 'dark' : 'light'); } catch (e) {}
+    updateThemeButton();
+  });
+  updateThemeButton();
 
   const DEPT_SIZE_OPTIONS = {
     women: [
@@ -28747,15 +28914,14 @@
     dept: 'women',
     query: '',
     category: 'all',
-    maxPrice: null,
-    hot40Only: false,
+    minDiscount: 0,
+    priceBuckets: [],
     priceChangeOnly: false,
     itemType: 'all',
     size: 'all',
     sortBy: 'default'
   };
 
-  // Support URL hash like #women, #men, #kids, #baby
   const initHash = (window.location.hash || '').replace('#', '').toLowerCase();
   if (['women', 'men', 'kids', 'baby'].includes(initHash)) state.dept = initHash;
 
@@ -28783,7 +28949,6 @@
       sizeButtonsWrap.appendChild(btn);
     });
 
-    // Hide clothing-type buttons that have 0 items in this department
     const presentTypes = new Set();
     if (panel) {
       panel.querySelectorAll('tbody.item-tbody tr.item-row').forEach(r => {
@@ -28792,8 +28957,7 @@
     }
     typeButtons.forEach(btn => {
       const tp = btn.dataset.type;
-      const hide = (tp !== 'all' && !presentTypes.has(tp));
-      btn.classList.toggle('hidden', hide);
+      btn.classList.toggle('hidden', tp !== 'all' && !presentTypes.has(tp));
     });
   }
 
@@ -28801,8 +28965,11 @@
     const tags = [];
     if (state.category === 'sale') tags.push('減價');
     if (state.category === 'limited') tags.push('期間');
-    if (state.maxPrice !== null) tags.push('<$' + state.maxPrice);
-    if (state.hot40Only) tags.push('40%+');
+    if (state.minDiscount > 0) tags.push('減' + state.minDiscount + '%+');
+    if (state.priceBuckets.length > 0) {
+      const pLbls = state.priceBuckets.map(b => PRICE_BUCKET_LABELS[b] || b);
+      tags.push(pLbls.length <= 2 ? pLbls.join(',') : `價錢(${pLbls.length})`);
+    }
     if (state.priceChangeOnly) tags.push('新變動');
     if (state.itemType !== 'all') tags.push(TYPE_LABELS[state.itemType] || state.itemType);
     if (state.size !== 'all') tags.push(state.size === 'FREE' ? 'Free' : state.size);
@@ -28817,13 +28984,39 @@
     const isAllDefault = activeTags.length === 0;
     btnAll.classList.toggle('active', isAllDefault);
     catButtons.forEach(b => b.classList.toggle('active', state.category === b.dataset.cat));
-    priceButtons.forEach(b => b.classList.toggle('active', state.maxPrice === parseFloat(b.dataset.price)));
-    btnHot40.classList.toggle('active', state.hot40Only);
     btnPriceChange.classList.toggle('active', state.priceChangeOnly);
     typeButtons.forEach(b => b.classList.toggle('active', state.itemType === b.dataset.type));
     Array.from(sizeButtonsWrap.querySelectorAll('.size-btn')).forEach(b => {
       b.classList.toggle('active', state.size === b.dataset.size);
     });
+
+    // Sync discount dropdown
+    discountSelect.value = String(state.minDiscount);
+    discountSelect.classList.toggle('active-sel', state.minDiscount > 0);
+
+    // Sync price checkboxes and trigger label
+    priceCheckboxes.forEach(cb => { cb.checked = state.priceBuckets.includes(cb.value); });
+    if (state.priceBuckets.length === 0) {
+      btnPriceMenu.textContent = '💰 價錢區間：全部 ▾';
+      btnPriceMenu.classList.remove('has-sel');
+    } else {
+      const lbls = state.priceBuckets.map(b => PRICE_BUCKET_LABELS[b] || b);
+      const txt = lbls.length <= 2 ? lbls.join(', ') : `${lbls[0]} 等${lbls.length}項`;
+      btnPriceMenu.textContent = `💰 價錢：${txt} ▾`;
+      btnPriceMenu.classList.add('has-sel');
+    }
+
+    // Sync the 4 clickable stat buttons in header
+    statButtons.forEach(sb => {
+      const act = sb.dataset.statAction;
+      let isOn = false;
+      if (act === 'sale') isOn = state.category === 'sale';
+      if (act === 'limited') isOn = state.category === 'limited';
+      if (act === 'disc40') isOn = state.minDiscount >= 40;
+      if (act === 'le79') isOn = state.priceBuckets.includes('le79');
+      sb.classList.toggle('active', isOn);
+    });
+
     searchClear.classList.toggle('visible', state.query.length > 0);
 
     filterDrawer.classList.toggle('collapsed', !drawerOpen);
@@ -28886,12 +29079,12 @@
           const hay = row.dataset.search || '';
           match = keywords.every(kw => hay.includes(kw));
         }
-        if (match && state.maxPrice !== null) {
+        if (match && state.priceBuckets.length > 0) {
           const sale = parseFloat(row.dataset.sale);
-          match = !isNaN(sale) && sale < state.maxPrice;
+          match = state.priceBuckets.some(b => matchPriceBucket(sale, b));
         }
-        if (match && state.hot40Only) {
-          match = (parseFloat(row.dataset.discount) || 0) >= 40.0;
+        if (match && state.minDiscount > 0) {
+          match = (parseFloat(row.dataset.discount) || 0) >= state.minDiscount;
         }
         if (match && state.priceChangeOnly) {
           match = row.dataset.priceChange === '1';
@@ -28933,16 +29126,64 @@
     drawerCountBadge.textContent = countStr;
   }
 
-  btnToggleFilter.addEventListener('click', () => {
-    drawerOpen = !drawerOpen;
-    updateUIState();
-  });
-  btnMiniReset.addEventListener('click', () => {
+  function resetAllFilters() {
     searchInput.value = '';
     state.query = '';
-    state.category = 'all'; state.maxPrice = null; state.hot40Only = false;
+    state.category = 'all'; state.minDiscount = 0; state.priceBuckets = [];
     state.priceChangeOnly = false; state.itemType = 'all'; state.size = 'all';
     apply();
+  }
+
+  btnToggleFilter.addEventListener('click', () => {
+    drawerOpen = !drawerOpen;
+    if (!drawerOpen) priceMenu.classList.remove('open');
+    updateUIState();
+  });
+  btnMiniReset.addEventListener('click', resetAllFilters);
+
+  discountSelect.addEventListener('change', () => {
+    state.minDiscount = parseFloat(discountSelect.value) || 0;
+    apply();
+  });
+
+  btnPriceMenu.addEventListener('click', (e) => {
+    e.stopPropagation();
+    priceMenu.classList.toggle('open');
+  });
+  btnPriceDone.addEventListener('click', () => priceMenu.classList.remove('open'));
+  btnPriceClear.addEventListener('click', () => {
+    state.priceBuckets = [];
+    apply();
+  });
+  priceCheckboxes.forEach(cb => {
+    cb.addEventListener('change', () => {
+      state.priceBuckets = priceCheckboxes.filter(x => x.checked).map(x => x.value);
+      apply();
+    });
+  });
+  document.addEventListener('click', (e) => {
+    if (!priceDropdown.contains(e.target)) priceMenu.classList.remove('open');
+  });
+
+  // Interactive 4 header stat buttons!
+  statButtons.forEach(sb => {
+    sb.addEventListener('click', () => {
+      const act = sb.dataset.statAction;
+      if (act === 'sale') {
+        state.category = (state.category === 'sale') ? 'all' : 'sale';
+      } else if (act === 'limited') {
+        state.category = (state.category === 'limited') ? 'all' : 'limited';
+      } else if (act === 'disc40') {
+        state.minDiscount = (state.minDiscount === 40) ? 0 : 40;
+      } else if (act === 'le79') {
+        if (state.priceBuckets.includes('le79')) {
+          state.priceBuckets = state.priceBuckets.filter(x => x !== 'le79');
+        } else {
+          state.priceBuckets = [...state.priceBuckets, 'le79'];
+        }
+      }
+      apply();
+    });
   });
 
   deptTabs.forEach(tab => {
@@ -28950,6 +29191,7 @@
       state.dept = tab.dataset.dept;
       state.size = 'all';
       state.itemType = 'all';
+      priceMenu.classList.remove('open');
       history.replaceState(null, '', '#' + state.dept);
       renderSizeBarForDept();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -28959,11 +29201,7 @@
   searchInput.addEventListener('input', () => { state.query = searchInput.value; apply(); });
   searchClear.addEventListener('click', () => { searchInput.value = ''; state.query = ''; searchInput.focus(); apply(); });
   sortSelect.addEventListener('change', () => { state.sortBy = sortSelect.value; apply(); });
-  btnAll.addEventListener('click', () => {
-    state.category = 'all'; state.maxPrice = null; state.hot40Only = false;
-    state.priceChangeOnly = false; state.itemType = 'all'; state.size = 'all';
-    apply();
-  });
+  btnAll.addEventListener('click', resetAllFilters);
   typeButtons.forEach(btn => {
     btn.addEventListener('click', () => {
       const tp = btn.dataset.type;
@@ -28978,14 +29216,6 @@
       apply();
     });
   });
-  priceButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const v = parseFloat(btn.dataset.price);
-      state.maxPrice = (state.maxPrice === v) ? null : v;
-      apply();
-    });
-  });
-  btnHot40.addEventListener('click', () => { state.hot40Only = !state.hot40Only; apply(); });
   btnPriceChange.addEventListener('click', () => { state.priceChangeOnly = !state.priceChangeOnly; apply(); });
 
   renderSizeBarForDept();

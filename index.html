@@ -24,53 +24,83 @@
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
   }
   .toolbar {
-    max-width: 1280px; margin: 0 auto; padding: 10px 18px 12px;
-    display: flex; flex-direction: column; gap: 9px;
+    max-width: 1280px; margin: 0 auto; padding: 8px 16px 10px;
+    display: flex; flex-direction: column; gap: 7px;
   }
-  .dept-tabs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .toolbar-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .dept-tabs { display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; }
   .dept-tab {
-    padding: 7px 15px; border-radius: 10px; border: 1px solid #d1d5db;
-    background: #f9fafb; color: #374151; font-size: 14px; font-weight: 600;
-    cursor: pointer; transition: all .15s; display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 11px; border-radius: 8px; border: 1px solid #d1d5db;
+    background: #f9fafb; color: #374151; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all .15s; display: inline-flex; align-items: center;
+    justify-content: center; gap: 4px; white-space: nowrap;
   }
   .dept-tab:hover { border-color: #9ca3af; background: #fff; }
   .dept-tab.active { background: #111827; border-color: #111827; color: #fff; }
   .tab-cnt {
-    font-size: 12px; padding: 1px 7px; border-radius: 999px;
+    font-size: 11px; padding: 1px 6px; border-radius: 999px;
     background: rgba(0,0,0,0.08);
   }
   .dept-tab.active .tab-cnt { background: rgba(255,255,255,0.22); color: #fff; }
 
-  .toolbar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .search-box { position: relative; flex: 1 1 240px; min-width: 190px; }
+  .head-controls {
+    display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+  }
+  .toggle-filter-btn {
+    padding: 5px 11px; border-radius: 8px; border: 1px solid #d1d5db;
+    background: #fff; color: #111827; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+  }
+  .toggle-filter-btn:hover { background: #f3f4f6; }
+  .toggle-filter-btn.has-active { border-color: var(--red); color: var(--red); background: #fff5f5; }
+  .mini-reset-btn {
+    padding: 5px 9px; border-radius: 8px; border: 1px solid #e5e7eb;
+    background: #f9fafb; color: #6b7280; font-size: 12px; cursor: pointer;
+    display: none; white-space: nowrap;
+  }
+  .mini-reset-btn.visible { display: inline-block; }
+  .filter-drawer {
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .filter-drawer.collapsed { display: none; }
+
+  .toolbar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  .search-sort-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  .search-box { position: relative; flex: 1 1 240px; min-width: 180px; }
   .search-box input {
-    width: 100%; padding: 8px 34px 8px 12px;
+    width: 100%; padding: 6px 32px 6px 10px;
     border: 1px solid #d1d5db; border-radius: 8px;
-    font-size: 14px; outline: none; background: #fff;
+    font-size: 13px; outline: none; background: #fff;
   }
   .search-box input:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(230, 0, 18, 0.12); }
   .search-clear {
-    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
     border: none; background: #e5e7eb; color: #374151;
-    width: 20px; height: 20px; border-radius: 999px;
-    cursor: pointer; font-size: 13px; line-height: 20px; text-align: center;
+    width: 19px; height: 19px; border-radius: 999px;
+    cursor: pointer; font-size: 12px; line-height: 19px; text-align: center;
     display: none; padding: 0;
   }
   .search-clear.visible { display: inline-block; }
-  .sort-wrap { display: flex; align-items: center; gap: 6px; }
-  .sort-wrap label { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .sort-count-pair {
+    display: flex; align-items: center; gap: 6px; flex-wrap: nowrap;
+  }
+  .sort-wrap { display: flex; align-items: center; gap: 5px; flex: 1 1 auto; min-width: 0; }
+  .sort-wrap label { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
   .sort-wrap select {
-    padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 8px;
-    background: #fff; font-size: 13px; color: var(--ink); cursor: pointer;
+    padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 8px;
+    background: #fff; font-size: 12.5px; color: var(--ink); cursor: pointer;
+    max-width: 100%; min-width: 0;
   }
   .count-pill {
-    background: var(--red); color: #fff; padding: 6px 12px;
-    border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap;
+    background: var(--red); color: #fff; padding: 5px 10px;
+    border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
   }
-  .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .filter-pills { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
   .pill-btn {
-    padding: 5px 12px; border: 1px solid #d1d5db; border-radius: 999px;
-    background: #fff; color: #374151; font-size: 12.5px; font-weight: 500;
+    padding: 4px 10px; border: 1px solid #d1d5db; border-radius: 999px;
+    background: #fff; color: #374151; font-size: 12px; font-weight: 500;
     cursor: pointer; transition: all .15s;
   }
   .pill-btn:hover { border-color: #9ca3af; background: #f9fafb; }
@@ -163,14 +193,34 @@
 
   /* Mobile card layout for iPhone/Android Telegram browser */
   @media (max-width: 768px) {
-    .toolbar { padding: 8px 12px 10px; gap: 6px; }
+    .toolbar { padding: 6px 10px 7px; gap: 6px; }
+    .toolbar-head { flex-direction: column; align-items: stretch; gap: 6px; }
+    .dept-tabs {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; width: 100%;
+    }
+    .dept-tab {
+      padding: 5px 2px; font-size: 11.5px; border-radius: 7px; gap: 2px;
+    }
+    .dept-tab .tab-ico { font-size: 12px; }
+    .dept-tab .tab-cnt { font-size: 10px; padding: 0 4px; }
+    .head-controls {
+      width: 100%; justify-content: space-between;
+    }
+    .toggle-filter-btn { flex: 1; justify-content: center; font-size: 12px; padding: 5px 8px; }
+    .search-sort-row { flex-direction: column; align-items: stretch; gap: 6px; }
+    .search-box { flex: 1 1 auto; min-width: 0; }
+    .sort-count-pair { width: 100%; }
+    .sort-wrap { flex: 1; }
+    .sort-wrap select { width: 100%; font-size: 12px; padding: 5px 6px; }
+    .count-pill { font-size: 11.5px; padding: 4px 8px; }
     .filter-scroll {
       flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
-      scrollbar-width: none; padding-bottom: 2px;
+      scrollbar-width: none; padding-bottom: 1px; gap: 5px;
     }
     .filter-scroll::-webkit-scrollbar { display: none; }
-    .pill-btn { flex-shrink: 0; padding: 5px 10px; font-size: 12px; }
-    .wrap { padding: 12px 10px 0; }
+    .pill-btn { flex-shrink: 0; padding: 3px 9px; font-size: 11.5px; }
+    .filter-label { font-size: 11.5px; }
+    .wrap { padding: 10px 10px 0; }
     .card-sec { padding: 12px; overflow-x: visible; }
     .dept-tab { padding: 6px 11px; font-size: 13px; }
     table, thead, tbody, tr, td { display: block; width: 100%; min-width: 0; }
@@ -204,50 +254,62 @@
 <body>
 <div class="toolbar-wrap">
   <div class="toolbar">
-    <div class="dept-tabs">
-      <button type="button" class="dept-tab active" data-dept="women">👗 女裝 <span class="tab-cnt">339</span></button><button type="button" class="dept-tab" data-dept="men">👔 男裝 <span class="tab-cnt">273</span></button><button type="button" class="dept-tab" data-dept="kids">🧒 童裝 <span class="tab-cnt">50</span></button><button type="button" class="dept-tab" data-dept="baby">👶 嬰幼兒 <span class="tab-cnt">25</span></button>
-    </div>
-    <div class="toolbar-row">
-      <div class="search-box">
-        <input id="searchInput" type="text" placeholder="搜尋商品名稱、編號、尺碼或顏色（例如：HEATTECH、外套、褲、L）" autocomplete="off">
-        <button id="searchClear" class="search-clear" type="button" title="清除搜尋">×</button>
+    <div class="toolbar-head">
+      <div class="dept-tabs">
+        <button type="button" class="dept-tab active" data-dept="women"><span class="tab-ico">👗</span><span class="tab-txt">女裝</span><span class="tab-cnt">339</span></button><button type="button" class="dept-tab" data-dept="men"><span class="tab-ico">👔</span><span class="tab-txt">男裝</span><span class="tab-cnt">273</span></button><button type="button" class="dept-tab" data-dept="kids"><span class="tab-ico">🧒</span><span class="tab-txt">童裝</span><span class="tab-cnt">50</span></button><button type="button" class="dept-tab" data-dept="baby"><span class="tab-ico">👶</span><span class="tab-txt">嬰幼兒</span><span class="tab-cnt">25</span></button>
       </div>
-      <div class="sort-wrap">
-        <label for="sortSelect">排序：</label>
-        <select id="sortSelect">
-          <option value="default">預設（折扣由高至低）</option>
-          <option value="price_asc">價錢由低至高</option>
-          <option value="price_desc">價錢由高至低</option>
-          <option value="save_desc">原價差額由大至小（慳最多）</option>
-        </select>
+      <div class="head-controls">
+        <button type="button" id="btnToggleFilter" class="toggle-filter-btn">🎛️ 篩選／排序 ▾</button>
+        <button type="button" id="btnMiniReset" class="mini-reset-btn">重置</button>
+        <div id="countBadge" class="count-pill">顯示 0 / 0 件</div>
       </div>
-      <div id="countBadge" class="count-pill">顯示 0 / 0 件</div>
     </div>
-    <div class="toolbar-row filter-scroll">
-      <span class="filter-label">優惠：</span>
-      <button type="button" class="pill-btn active" id="btnAll">全部</button>
-      <button type="button" class="pill-btn" data-cat="sale">只看減價</button>
-      <button type="button" class="pill-btn" data-cat="limited">只看期間限定</button>
-      <span class="pill-sep"></span>
-      <button type="button" class="pill-btn" data-price="99">HK$99 以下</button>
-      <button type="button" class="pill-btn" data-price="199">HK$199 以下</button>
-      <button type="button" class="pill-btn" id="btnHot40">減四成以上</button>
-      <button type="button" class="pill-btn" id="btnPriceChange">新減價 / 再跌價</button>
-    </div>
-    <div class="toolbar-row filter-scroll" id="typeBar">
-      <span class="filter-label">款式：</span>
-      <button type="button" class="pill-btn type-btn active" data-type="all">全部款式</button>
-      <button type="button" class="pill-btn type-btn" data-type="outer">外套 / 背心</button>
-      <button type="button" class="pill-btn type-btn" data-type="long_top">長袖上衣</button>
-      <button type="button" class="pill-btn type-btn" data-type="short_top">短袖 / 無袖</button>
-      <button type="button" class="pill-btn type-btn" data-type="long_pants">長褲</button>
-      <button type="button" class="pill-btn type-btn" data-type="short_skirt">短褲 / 裙</button>
-      <button type="button" class="pill-btn type-btn" data-type="set">連身衣 / 套裝</button>
-      <button type="button" class="pill-btn type-btn" data-type="acc">內衣 / 配件</button>
-    </div>
-    <div class="toolbar-row filter-scroll" id="sizeBar">
-      <span class="filter-label">尺碼：</span>
-      <div id="sizeButtonsWrap" style="display:inline-flex;gap:6px;align-items:center;flex-wrap:inherit;"></div>
+
+    <div id="filterDrawer" class="filter-drawer">
+      <div class="search-sort-row">
+        <div class="search-box">
+          <input id="searchInput" type="text" placeholder="搜尋名稱、編號、尺碼或顏色（例：HEATTECH、外套、L）" autocomplete="off">
+          <button id="searchClear" class="search-clear" type="button" title="清除搜尋">×</button>
+        </div>
+        <div class="sort-count-pair">
+          <div class="sort-wrap">
+            <label for="sortSelect">排序：</label>
+            <select id="sortSelect">
+              <option value="default">預設（折扣由高至低）</option>
+              <option value="price_asc">價錢由低至高</option>
+              <option value="price_desc">價錢由高至低</option>
+              <option value="save_desc">原價差額由大至小（慳最多）</option>
+            </select>
+          </div>
+          <div id="drawerCountBadge" class="count-pill">0 / 0 件</div>
+        </div>
+      </div>
+      <div class="toolbar-row filter-scroll">
+        <span class="filter-label">優惠：</span>
+        <button type="button" class="pill-btn active" id="btnAll">全部</button>
+        <button type="button" class="pill-btn" data-cat="sale">只看減價</button>
+        <button type="button" class="pill-btn" data-cat="limited">只看期間限定</button>
+        <span class="pill-sep"></span>
+        <button type="button" class="pill-btn" data-price="99">HK$99 以下</button>
+        <button type="button" class="pill-btn" data-price="199">HK$199 以下</button>
+        <button type="button" class="pill-btn" id="btnHot40">減四成以上</button>
+        <button type="button" class="pill-btn" id="btnPriceChange">新減價 / 再跌價</button>
+      </div>
+      <div class="toolbar-row filter-scroll" id="typeBar">
+        <span class="filter-label">款式：</span>
+        <button type="button" class="pill-btn type-btn active" data-type="all">全部款式</button>
+        <button type="button" class="pill-btn type-btn" data-type="outer">外套 / 背心</button>
+        <button type="button" class="pill-btn type-btn" data-type="long_top">長袖上衣</button>
+        <button type="button" class="pill-btn type-btn" data-type="short_top">短袖 / 無袖</button>
+        <button type="button" class="pill-btn type-btn" data-type="long_pants">長褲</button>
+        <button type="button" class="pill-btn type-btn" data-type="short_skirt">短褲 / 裙</button>
+        <button type="button" class="pill-btn type-btn" data-type="set">連身衣 / 套裝</button>
+        <button type="button" class="pill-btn type-btn" data-type="acc">內衣 / 配件</button>
+      </div>
+      <div class="toolbar-row filter-scroll" id="sizeBar">
+        <span class="filter-label">尺碼：</span>
+        <div id="sizeButtonsWrap" style="display:inline-flex;gap:5px;align-items:center;flex-wrap:inherit;"></div>
+      </div>
     </div>
   </div>
 </div>
@@ -11019,14 +11081,14 @@
                 data-orig="149.0"
                 data-save="0.0"
                 data-discount="0.0"
-                data-price-change="1"
+                data-price-change="0"
                 data-default-order="34">
               <td class="num">34</td>
               <td class="col-img"><img src="https://www.uniqlo.com.hk/hmall/test/u0000000057763/main/first/561/1.jpg" referrerpolicy="no-referrer" alt="女裝 棉質休閒長褲 (褲內襠長 63-66cm) 487589 / 494736" class="thumb" loading="lazy" onerror="this.onerror=null;this.src='thumbs/u0000000057763.jpg';"></td>
               <td class="col-title">
                 <div class="title">女裝 棉質休閒長褲 (褲內襠長 63-66cm) 487589 / 494736</div>
                 <div class="meta">編號：487589 / 494736</div>
-                <div class="badges"><span class="badge badge-new">新增減價</span></div>
+                
               </td>
               <td class="col-stock">
                 <div class="stock-line"><span class="status st-ok">有貨</span><span class="size-pill">XS-XXL</span></div>
@@ -11051,14 +11113,14 @@
                 data-orig="199.0"
                 data-save="0.0"
                 data-discount="0.0"
-                data-price-change="1"
+                data-price-change="0"
                 data-default-order="35">
               <td class="num">35</td>
               <td class="col-img"><img src="https://www.uniqlo.com.hk/hmall/test/u0000000057231/main/first/561/1.jpg" referrerpolicy="no-referrer" alt="男女通用 寬鬆休閒長褲 (褲內襠長 66-72cm) 479854 / 482314 / 486303 / 489960" class="thumb" loading="lazy" onerror="this.onerror=null;this.src='thumbs/u0000000057231.jpg';"></td>
               <td class="col-title">
                 <div class="title">男女通用 寬鬆休閒長褲 (褲內襠長 66-72cm) 479854 / 482314 / 486303 / 489960</div>
                 <div class="meta">編號：479854 / 482314 / 486303 / 489960</div>
-                <div class="badges"><span class="badge badge-new">新增減價</span></div>
+                
               </td>
               <td class="col-stock">
                 <div class="stock-line"><span class="status st-ok">有貨</span><span class="size-pill">XS-4XL</span></div>
@@ -11083,14 +11145,14 @@
                 data-orig="199.0"
                 data-save="0.0"
                 data-discount="0.0"
-                data-price-change="1"
+                data-price-change="0"
                 data-default-order="36">
               <td class="num">36</td>
               <td class="col-img"><img src="https://www.uniqlo.com.hk/hmall/test/u0000000057497/main/first/561/1.jpg" referrerpolicy="no-referrer" alt="男女通用 寬鬆休閒長褲 (較長款式) (褲內襠長 70-76cm) 489418 / 489961" class="thumb" loading="lazy" onerror="this.onerror=null;this.src='thumbs/u0000000057497.jpg';"></td>
               <td class="col-title">
                 <div class="title">男女通用 寬鬆休閒長褲 (較長款式) (褲內襠長 70-76cm) 489418 / 489961</div>
                 <div class="meta">編號：489418 / 489961</div>
-                <div class="badges"><span class="badge badge-new">新增減價</span></div>
+                
               </td>
               <td class="col-stock">
                 <div class="stock-line"><span class="status st-ok">有貨</span><span class="size-pill">XS-4XL</span></div>
@@ -11115,14 +11177,14 @@
                 data-orig="249.0"
                 data-save="0.0"
                 data-discount="0.0"
-                data-price-change="1"
+                data-price-change="0"
                 data-default-order="37">
               <td class="num">37</td>
               <td class="col-img"><img src="https://www.uniqlo.com.hk/hmall/test/u0000000057458/main/first/561/1.jpg" referrerpolicy="no-referrer" alt="男女通用 寬鬆休閒連帽衛衣 479945 / 479853 / 482309 / 486124 / 489933" class="thumb" loading="lazy" onerror="this.onerror=null;this.src='thumbs/u0000000057458.jpg';"></td>
               <td class="col-title">
                 <div class="title">男女通用 寬鬆休閒連帽衛衣 479945 / 479853 / 482309 / 486124 / 489933</div>
                 <div class="meta">編號：479945 / 479853 / 482309 / 486124 / 489933</div>
-                <div class="badges"><span class="badge badge-new">新增減價</span></div>
+                
               </td>
               <td class="col-stock">
                 <div class="stock-line"><span class="status st-ok">有貨</span><span class="size-pill">XS-4XL</span></div>
@@ -11141,115 +11203,6 @@
                 </table>
               </section>
               
-            <section class="card-sec soldout-sec">
-              <h2>⚠️ 本次售罄／下架（3 款）</h2>
-              <table>
-                <thead>
-                  <tr>
-                    <th>#</th><th>縮圖</th><th>商品名稱／編號</th><th>庫存、尺碼及顏色</th>
-                    <th>原價</th><th>特價</th><th>折扣</th><th>檢查時間／連結</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr class="item-row row-hot"
-                data-dept="women"
-                data-cat="soldout"
-                data-type="outer"
-                data-sizes="XL"
-                data-search="女裝 搖粒絨短版外套 488571 488571 u0000000057108 xl "
-                data-sale="149.0"
-                data-orig="299.0"
-                data-save="150.0"
-                data-discount="50.2"
-                data-price-change="0"
-                data-default-order="1">
-              <td class="num">1</td>
-              <td class="col-img"><img src="https://www.uniqlo.com.hk/hmall/test/u0000000057108/main/first/561/1.jpg" referrerpolicy="no-referrer" alt="女裝 搖粒絨短版外套 488571" class="thumb" loading="lazy" onerror="this.onerror=null;this.src='thumbs/u0000000057108.jpg';"></td>
-              <td class="col-title">
-                <div class="title">女裝 搖粒絨短版外套 488571</div>
-                <div class="meta">編號：488571</div>
-                <div class="badges"><span class="badge badge-hot">🔥 減四成以上</span><span class="badge badge-soldout">售罄</span></div>
-              </td>
-              <td class="col-stock">
-                <div class="stock-line"><span class="status st-out">無貨</span><span class="size-pill">XL</span></div>
-                <div class="meta color-note">官網網店有貨</div>
-              </td>
-              <td class="price orig" data-label="原價">HK$299</td>
-              <td class="price sale" data-label="特價">HK$149</td>
-              <td class="discount" data-label="折扣">
-                <div class="pct">-50.2%</div>
-                <div class="meta">5.0 折</div>
-              </td>
-              
-              <td class="col-action meta">2026-12-28 09:00:43<br><a class="btn" href="https://www.uniqlo.com.hk/zh_HK/product-detail.html?productCode=u0000000057108" target="_blank" rel="noopener">前往購買</a></td>
-            </tr>
-<tr class="item-row"
-                data-dept="women"
-                data-cat="soldout"
-                data-type="long_pants"
-                data-sizes="XS,S,M,L,XL,XXL"
-                data-search="女裝 ezy 寬版直腳牛仔褲 (褲內襠長 73-77cm) 482281 / 490995 / 491509 482281 / 490995 / 491509 u0000000057683 xs-xxl "
-                data-sale="249.0"
-                data-orig="299.0"
-                data-save="50.0"
-                data-discount="16.7"
-                data-price-change="0"
-                data-default-order="2">
-              <td class="num">2</td>
-              <td class="col-img"><img src="https://www.uniqlo.com.hk/hmall/test/u0000000057683/main/first/561/1.jpg" referrerpolicy="no-referrer" alt="女裝 EZY 寬版直腳牛仔褲 (褲內襠長 73-77cm) 482281 / 490995 / 491509" class="thumb" loading="lazy" onerror="this.onerror=null;this.src='thumbs/u0000000057683.jpg';"></td>
-              <td class="col-title">
-                <div class="title">女裝 EZY 寬版直腳牛仔褲 (褲內襠長 73-77cm) 482281 / 490995 / 491509</div>
-                <div class="meta">編號：482281 / 490995 / 491509</div>
-                <div class="badges"><span class="badge badge-soldout">售罄</span></div>
-              </td>
-              <td class="col-stock">
-                <div class="stock-line"><span class="status st-out">無貨</span><span class="size-pill">XS-XXL</span></div>
-                <div class="meta color-note">官網網店有貨</div>
-              </td>
-              <td class="price orig" data-label="原價">HK$299</td>
-              <td class="price sale" data-label="特價">HK$249</td>
-              <td class="discount" data-label="折扣">
-                <div class="pct">-16.7%</div>
-                <div class="meta">8.3 折</div>
-              </td>
-              
-              <td class="col-action meta">2026-12-28 09:00:43<br><a class="btn" href="https://www.uniqlo.com.hk/zh_HK/product-detail.html?productCode=u0000000057683" target="_blank" rel="noopener">前往購買</a></td>
-            </tr>
-<tr class="item-row"
-                data-dept="women"
-                data-cat="soldout"
-                data-type="long_pants"
-                data-sizes="XS,S,M,L,XL,XXL,3XL+"
-                data-search="男女通用 ezy 牛仔褲 (褲內襠長 76-79cm) 484972 / 485624 / 490548 484972 / 485624 / 490548 u0000000057368 xs-3xl "
-                data-sale="249.0"
-                data-orig="299.0"
-                data-save="50.0"
-                data-discount="16.7"
-                data-price-change="0"
-                data-default-order="3">
-              <td class="num">3</td>
-              <td class="col-img"><img src="https://www.uniqlo.com.hk/hmall/test/u0000000057368/main/first/561/1.jpg" referrerpolicy="no-referrer" alt="男女通用 EZY 牛仔褲 (褲內襠長 76-79cm) 484972 / 485624 / 490548" class="thumb" loading="lazy" onerror="this.onerror=null;this.src='thumbs/u0000000057368.jpg';"></td>
-              <td class="col-title">
-                <div class="title">男女通用 EZY 牛仔褲 (褲內襠長 76-79cm) 484972 / 485624 / 490548</div>
-                <div class="meta">編號：484972 / 485624 / 490548</div>
-                <div class="badges"><span class="badge badge-soldout">售罄</span></div>
-              </td>
-              <td class="col-stock">
-                <div class="stock-line"><span class="status st-out">無貨</span><span class="size-pill">XS-3XL</span></div>
-                <div class="meta color-note">官網網店有貨</div>
-              </td>
-              <td class="price orig" data-label="原價">HK$299</td>
-              <td class="price sale" data-label="特價">HK$249</td>
-              <td class="discount" data-label="折扣">
-                <div class="pct">-16.7%</div>
-                <div class="meta">8.3 折</div>
-              </td>
-              
-              <td class="col-action meta">2026-12-28 09:00:43<br><a class="btn" href="https://www.uniqlo.com.hk/zh_HK/product-detail.html?productCode=u0000000057368" target="_blank" rel="noopener">前往購買</a></td>
-            </tr>
-                </tbody>
-              </table>
-            </section>
             </div><div class="dept-panel hidden" id="panel-men" data-dept="men">
               <div class="dept-header">
                 <div class="dept-title">👔 UNIQLO 香港男裝（含男女通用）特價清單</div>
@@ -19936,14 +19889,14 @@
                 data-orig="199.0"
                 data-save="0.0"
                 data-discount="0.0"
-                data-price-change="1"
+                data-price-change="0"
                 data-default-order="39">
               <td class="num">39</td>
               <td class="col-img"><img src="https://www.uniqlo.com.hk/hmall/test/u0000000057231/main/first/561/1.jpg" referrerpolicy="no-referrer" alt="男女通用 寬鬆休閒長褲 (褲內襠長 66-72cm) 479854 / 482314 / 486303 / 489960" class="thumb" loading="lazy" onerror="this.onerror=null;this.src='thumbs/u0000000057231.jpg';"></td>
               <td class="col-title">
                 <div class="title">男女通用 寬鬆休閒長褲 (褲內襠長 66-72cm) 479854 / 482314 / 486303 / 489960</div>
                 <div class="meta">編號：479854 / 482314 / 486303 / 489960</div>
-                <div class="badges"><span class="badge badge-new">新增減價</span></div>
+                
               </td>
               <td class="col-stock">
                 <div class="stock-line"><span class="status st-ok">有貨</span><span class="size-pill">XS-4XL</span></div>
@@ -19968,14 +19921,14 @@
                 data-orig="199.0"
                 data-save="0.0"
                 data-discount="0.0"
-                data-price-change="1"
+                data-price-change="0"
                 data-default-order="40">
               <td class="num">40</td>
               <td class="col-img"><img src="https://www.uniqlo.com.hk/hmall/test/u0000000057497/main/first/561/1.jpg" referrerpolicy="no-referrer" alt="男女通用 寬鬆休閒長褲 (較長款式) (褲內襠長 70-76cm) 489418 / 489961" class="thumb" loading="lazy" onerror="this.onerror=null;this.src='thumbs/u0000000057497.jpg';"></td>
               <td class="col-title">
                 <div class="title">男女通用 寬鬆休閒長褲 (較長款式) (褲內襠長 70-76cm) 489418 / 489961</div>
                 <div class="meta">編號：489418 / 489961</div>
-                <div class="badges"><span class="badge badge-new">新增減價</span></div>
+                
               </td>
               <td class="col-stock">
                 <div class="stock-line"><span class="status st-ok">有貨</span><span class="size-pill">XS-4XL</span></div>
@@ -20000,14 +19953,14 @@
                 data-orig="249.0"
                 data-save="0.0"
                 data-discount="0.0"
-                data-price-change="1"
+                data-price-change="0"
                 data-default-order="41">
               <td class="num">41</td>
               <td class="col-img"><img src="https://www.uniqlo.com.hk/hmall/test/u0000000057458/main/first/561/1.jpg" referrerpolicy="no-referrer" alt="男女通用 寬鬆休閒連帽衛衣 479945 / 479853 / 482309 / 486124 / 489933" class="thumb" loading="lazy" onerror="this.onerror=null;this.src='thumbs/u0000000057458.jpg';"></td>
               <td class="col-title">
                 <div class="title">男女通用 寬鬆休閒連帽衛衣 479945 / 479853 / 482309 / 486124 / 489933</div>
                 <div class="meta">編號：479945 / 479853 / 482309 / 486124 / 489933</div>
-                <div class="badges"><span class="badge badge-new">新增減價</span></div>
+                
               </td>
               <td class="col-stock">
                 <div class="stock-line"><span class="status st-ok">有貨</span><span class="size-pill">XS-4XL</span></div>
@@ -20026,115 +19979,6 @@
                 </table>
               </section>
               
-            <section class="card-sec soldout-sec">
-              <h2>⚠️ 本次售罄／下架（3 款）</h2>
-              <table>
-                <thead>
-                  <tr>
-                    <th>#</th><th>縮圖</th><th>商品名稱／編號</th><th>庫存、尺碼及顏色</th>
-                    <th>原價</th><th>特價</th><th>折扣</th><th>檢查時間／連結</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr class="item-row row-hot"
-                data-dept="men"
-                data-cat="soldout"
-                data-type="long_pants"
-                data-sizes="WAIST"
-                data-search="男裝 slim fit 直腳牛仔褲 (褲內襠長 78.5cm) 482856 482856 u0000000056748 40inch "
-                data-sale="79.0"
-                data-orig="299.0"
-                data-save="220.0"
-                data-discount="73.6"
-                data-price-change="0"
-                data-default-order="1">
-              <td class="num">1</td>
-              <td class="col-img"><img src="https://www.uniqlo.com.hk/hmall/test/u0000000056748/main/first/561/1.jpg" referrerpolicy="no-referrer" alt="男裝 Slim Fit 直腳牛仔褲 (褲內襠長 78.5cm) 482856" class="thumb" loading="lazy" onerror="this.onerror=null;this.src='thumbs/u0000000056748.jpg';"></td>
-              <td class="col-title">
-                <div class="title">男裝 Slim Fit 直腳牛仔褲 (褲內襠長 78.5cm) 482856</div>
-                <div class="meta">編號：482856</div>
-                <div class="badges"><span class="badge badge-hot">🔥 減四成以上</span><span class="badge badge-soldout">售罄</span></div>
-              </td>
-              <td class="col-stock">
-                <div class="stock-line"><span class="status st-out">無貨</span><span class="size-pill">40inch</span></div>
-                <div class="meta color-note">官網網店有貨</div>
-              </td>
-              <td class="price orig" data-label="原價">HK$299</td>
-              <td class="price sale" data-label="特價">HK$79</td>
-              <td class="discount" data-label="折扣">
-                <div class="pct">-73.6%</div>
-                <div class="meta">2.6 折</div>
-              </td>
-              
-              <td class="col-action meta">2026-12-28 09:01:17<br><a class="btn" href="https://www.uniqlo.com.hk/zh_HK/product-detail.html?productCode=u0000000056748" target="_blank" rel="noopener">前往購買</a></td>
-            </tr>
-<tr class="item-row"
-                data-dept="men"
-                data-cat="soldout"
-                data-type="long_pants"
-                data-sizes="XS,S,M,L,XL,XXL,3XL+"
-                data-search="男女通用 ezy 牛仔褲 (褲內襠長 76-79cm) 484972 / 485624 / 490548 484972 / 485624 / 490548 u0000000057368 xs-3xl "
-                data-sale="249.0"
-                data-orig="299.0"
-                data-save="50.0"
-                data-discount="16.7"
-                data-price-change="0"
-                data-default-order="2">
-              <td class="num">2</td>
-              <td class="col-img"><img src="https://www.uniqlo.com.hk/hmall/test/u0000000057368/main/first/561/1.jpg" referrerpolicy="no-referrer" alt="男女通用 EZY 牛仔褲 (褲內襠長 76-79cm) 484972 / 485624 / 490548" class="thumb" loading="lazy" onerror="this.onerror=null;this.src='thumbs/u0000000057368.jpg';"></td>
-              <td class="col-title">
-                <div class="title">男女通用 EZY 牛仔褲 (褲內襠長 76-79cm) 484972 / 485624 / 490548</div>
-                <div class="meta">編號：484972 / 485624 / 490548</div>
-                <div class="badges"><span class="badge badge-soldout">售罄</span></div>
-              </td>
-              <td class="col-stock">
-                <div class="stock-line"><span class="status st-out">無貨</span><span class="size-pill">XS-3XL</span></div>
-                <div class="meta color-note">官網網店有貨</div>
-              </td>
-              <td class="price orig" data-label="原價">HK$299</td>
-              <td class="price sale" data-label="特價">HK$249</td>
-              <td class="discount" data-label="折扣">
-                <div class="pct">-16.7%</div>
-                <div class="meta">8.3 折</div>
-              </td>
-              
-              <td class="col-action meta">2026-12-28 09:01:17<br><a class="btn" href="https://www.uniqlo.com.hk/zh_HK/product-detail.html?productCode=u0000000057368" target="_blank" rel="noopener">前往購買</a></td>
-            </tr>
-<tr class="item-row"
-                data-dept="men"
-                data-cat="soldout"
-                data-type="long_pants"
-                data-sizes="XS,S,M,L,XL,XXL"
-                data-search="女裝 ezy 寬版直腳牛仔褲 (褲內襠長 73-77cm) 482281 / 490995 / 491509 482281 / 490995 / 491509 u0000000057683 xs-xxl "
-                data-sale="249.0"
-                data-orig="299.0"
-                data-save="50.0"
-                data-discount="16.7"
-                data-price-change="0"
-                data-default-order="3">
-              <td class="num">3</td>
-              <td class="col-img"><img src="https://www.uniqlo.com.hk/hmall/test/u0000000057683/main/first/561/1.jpg" referrerpolicy="no-referrer" alt="女裝 EZY 寬版直腳牛仔褲 (褲內襠長 73-77cm) 482281 / 490995 / 491509" class="thumb" loading="lazy" onerror="this.onerror=null;this.src='thumbs/u0000000057683.jpg';"></td>
-              <td class="col-title">
-                <div class="title">女裝 EZY 寬版直腳牛仔褲 (褲內襠長 73-77cm) 482281 / 490995 / 491509</div>
-                <div class="meta">編號：482281 / 490995 / 491509</div>
-                <div class="badges"><span class="badge badge-soldout">售罄</span></div>
-              </td>
-              <td class="col-stock">
-                <div class="stock-line"><span class="status st-out">無貨</span><span class="size-pill">XS-XXL</span></div>
-                <div class="meta color-note">官網網店有貨</div>
-              </td>
-              <td class="price orig" data-label="原價">HK$299</td>
-              <td class="price sale" data-label="特價">HK$249</td>
-              <td class="discount" data-label="折扣">
-                <div class="pct">-16.7%</div>
-                <div class="meta">8.3 折</div>
-              </td>
-              
-              <td class="col-action meta">2026-12-28 09:01:17<br><a class="btn" href="https://www.uniqlo.com.hk/zh_HK/product-detail.html?productCode=u0000000057683" target="_blank" rel="noopener">前往購買</a></td>
-            </tr>
-                </tbody>
-              </table>
-            </section>
             </div><div class="dept-panel hidden" id="panel-kids" data-dept="kids">
               <div class="dept-header">
                 <div class="dept-title">🧒 UNIQLO 香港童裝（KIDS・全尺碼）特價清單</div>
@@ -22615,51 +22459,6 @@
                 </table>
               </section>
               
-            <section class="card-sec soldout-sec">
-              <h2>⚠️ 本次售罄／下架（1 款）</h2>
-              <table>
-                <thead>
-                  <tr>
-                    <th>#</th><th>縮圖</th><th>商品名稱／編號</th><th>庫存、尺碼及顏色</th>
-                    <th>原價</th><th>特價</th><th>折扣</th><th>檢查時間／連結</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr class="item-row"
-                data-dept="baby"
-                data-cat="soldout"
-                data-type="long_top"
-                data-sizes="80cm,90cm,100cm"
-                data-search="嬰幼兒 圓領 t 恤 [長袖] 489012 489012 u0000000056343 80cm-100cm "
-                data-sale="59.0"
-                data-orig="79.0"
-                data-save="20.0"
-                data-discount="25.3"
-                data-price-change="0"
-                data-default-order="1">
-              <td class="num">1</td>
-              <td class="col-img"><img src="https://www.uniqlo.com.hk/hmall/test/u0000000056343/main/first/561/1.jpg" referrerpolicy="no-referrer" alt="嬰幼兒 圓領 T 恤 [長袖] 489012" class="thumb" loading="lazy" onerror="this.onerror=null;this.src='thumbs/u0000000056343.jpg';"></td>
-              <td class="col-title">
-                <div class="title">嬰幼兒 圓領 T 恤 [長袖] 489012</div>
-                <div class="meta">編號：489012</div>
-                <div class="badges"><span class="badge badge-soldout">售罄</span></div>
-              </td>
-              <td class="col-stock">
-                <div class="stock-line"><span class="status st-out">無貨</span><span class="size-pill">80cm-100cm</span></div>
-                <div class="meta color-note">官網網店有貨</div>
-              </td>
-              <td class="price orig" data-label="原價">HK$79</td>
-              <td class="price sale" data-label="特價">HK$59</td>
-              <td class="discount" data-label="折扣">
-                <div class="pct">-25.3%</div>
-                <div class="meta">7.5 折</div>
-              </td>
-              
-              <td class="col-action meta">2026-12-28 09:02:10<br><a class="btn" href="https://www.uniqlo.com.hk/zh_HK/product-detail.html?productCode=u0000000056343" target="_blank" rel="noopener">前往購買</a></td>
-            </tr>
-                </tbody>
-              </table>
-            </section>
             </div>
 </div>
 
@@ -22671,6 +22470,10 @@
   const searchClear = document.getElementById('searchClear');
   const sortSelect = document.getElementById('sortSelect');
   const countBadge = document.getElementById('countBadge');
+  const drawerCountBadge = document.getElementById('drawerCountBadge');
+  const btnToggleFilter = document.getElementById('btnToggleFilter');
+  const btnMiniReset = document.getElementById('btnMiniReset');
+  const filterDrawer = document.getElementById('filterDrawer');
   const btnAll = document.getElementById('btnAll');
   const btnHot40 = document.getElementById('btnHot40');
   const btnPriceChange = document.getElementById('btnPriceChange');
@@ -22678,6 +22481,14 @@
   const priceButtons = Array.from(document.querySelectorAll('.pill-btn[data-price]'));
   const typeButtons = Array.from(document.querySelectorAll('.pill-btn.type-btn'));
   const sizeButtonsWrap = document.getElementById('sizeButtonsWrap');
+
+  // Default: collapsed on mobile so filters don't block the screen; expanded on desktop
+  let drawerOpen = window.innerWidth > 768;
+
+  const TYPE_LABELS = {
+    outer: '外套', long_top: '長袖', short_top: '短袖',
+    long_pants: '長褲', short_skirt: '短褲/裙', set: '套裝', acc: '配件'
+  };
 
   const DEPT_SIZE_OPTIONS = {
     women: [
@@ -22755,10 +22566,24 @@
     });
   }
 
+  function getActiveFilterSummary() {
+    const tags = [];
+    if (state.category === 'sale') tags.push('減價');
+    if (state.category === 'limited') tags.push('期間');
+    if (state.maxPrice !== null) tags.push('<$' + state.maxPrice);
+    if (state.hot40Only) tags.push('40%+');
+    if (state.priceChangeOnly) tags.push('新變動');
+    if (state.itemType !== 'all') tags.push(TYPE_LABELS[state.itemType] || state.itemType);
+    if (state.size !== 'all') tags.push(state.size === 'FREE' ? 'Free' : state.size);
+    if (state.query.trim()) tags.push('「' + state.query.trim().slice(0, 8) + '」');
+    return tags;
+  }
+
   function updateUIState() {
     deptTabs.forEach(t => t.classList.toggle('active', t.dataset.dept === state.dept));
     deptPanels.forEach(p => p.classList.toggle('hidden', p.dataset.dept !== state.dept));
-    const isAllDefault = state.category === 'all' && state.maxPrice === null && !state.hot40Only && !state.priceChangeOnly && state.itemType === 'all' && state.size === 'all';
+    const activeTags = getActiveFilterSummary();
+    const isAllDefault = activeTags.length === 0;
     btnAll.classList.toggle('active', isAllDefault);
     catButtons.forEach(b => b.classList.toggle('active', state.category === b.dataset.cat));
     priceButtons.forEach(b => b.classList.toggle('active', state.maxPrice === parseFloat(b.dataset.price)));
@@ -22769,6 +22594,20 @@
       b.classList.toggle('active', state.size === b.dataset.size);
     });
     searchClear.classList.toggle('visible', state.query.length > 0);
+
+    filterDrawer.classList.toggle('collapsed', !drawerOpen);
+    countBadge.style.display = drawerOpen ? 'none' : '';
+    btnMiniReset.classList.toggle('visible', !isAllDefault);
+    btnToggleFilter.classList.toggle('has-active', !isAllDefault);
+    const arrow = drawerOpen ? '▴' : '▾';
+    if (drawerOpen) {
+      btnToggleFilter.textContent = `收起篩選 ${arrow}`;
+    } else if (activeTags.length > 0) {
+      const preview = activeTags.slice(0, 2).join('・') + (activeTags.length > 2 ? '…' : '');
+      btnToggleFilter.textContent = `🎛️ 已篩選：${preview} ${arrow}`;
+    } else {
+      btnToggleFilter.textContent = `🎛️ 篩選／排序 ${arrow}`;
+    }
   }
 
   function compareRows(a, b, sortBy) {
@@ -22858,8 +22697,22 @@
       }
     });
 
-    countBadge.textContent = `顯示 ${visibleTotal} / ${deptTotal} 件`;
+    const countStr = `${visibleTotal} / ${deptTotal} 件`;
+    countBadge.textContent = countStr;
+    drawerCountBadge.textContent = countStr;
   }
+
+  btnToggleFilter.addEventListener('click', () => {
+    drawerOpen = !drawerOpen;
+    updateUIState();
+  });
+  btnMiniReset.addEventListener('click', () => {
+    searchInput.value = '';
+    state.query = '';
+    state.category = 'all'; state.maxPrice = null; state.hot40Only = false;
+    state.priceChangeOnly = false; state.itemType = 'all'; state.size = 'all';
+    apply();
+  });
 
   deptTabs.forEach(tab => {
     tab.addEventListener('click', () => {
